@@ -3,94 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>学中文！ - Chinese Hub</title>
+  <title>実践中国語マスター講座（Week 1 - Week 7 / Day 1 - 49）</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: "Times New Roman", "Noto Serif JP", YuMincho, "Hiragino Mincho ProN", serif;
+      font-family: 'Inter', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
     }
     .hover-lift {
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .hover-lift:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
+    }
+    .hide-pinyin .pinyin-text {
+      display: none;
     }
   </style>
 </head>
-<body class="bg-neutral-50 text-neutral-900 antialiased min-h-screen flex flex-col">
+<body class="bg-neutral-50 text-neutral-900 min-h-screen flex flex-col">
 
-  <!-- Header -->
-  <header class="bg-neutral-950 text-white border-b border-neutral-800 sticky top-0 z-50 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row justify-between items-center gap-3">
-      <!-- Brand Logo -->
-      <div class="flex items-center space-x-3 cursor-pointer shrink-0" onclick="switchDay(currentActiveDay)">
-        <span class="bg-rose-600 text-white font-bold text-lg px-2.5 py-0.5 rounded shadow-sm">学</span>
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-neutral-950/95 text-white border-b border-neutral-800 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center space-x-2.5">
+        <div class="w-8 h-8 rounded-lg bg-rose-600 flex items-center justify-center font-bold text-white shadow-sm">
+          中
+        </div>
         <div>
-          <h1 class="font-bold text-lg leading-none tracking-wide">学中文！ Chinese Hub</h1>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-neutral-100">実践中国語マスター講座</h1>
+          <p class="text-[11px] text-neutral-400">Daily Native Mandarin &amp; C-POP Immersion</p>
         </div>
       </div>
 
-      <!-- Week Select & Day Buttons Container -->
-      <div class="flex flex-col sm:flex-row items-center gap-2.5">
-        <select id="week-select" onchange="changeWeek(this.value)" class="bg-neutral-800 text-rose-400 text-xs font-bold px-3 py-1.5 rounded-lg border border-neutral-700 focus:outline-none cursor-pointer">
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <!-- Week Selector -->
+        <select id="week-select" onchange="onWeekChange()" class="bg-neutral-900 border border-neutral-700 text-neutral-100 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-rose-500 cursor-pointer">
           <option value="1">Week 1 (Day 1 - 7)</option>
           <option value="2">Week 2 (Day 8 - 14)</option>
           <option value="3">Week 3 (Day 15 - 21)</option>
           <option value="4">Week 4 (Day 22 - 28)</option>
           <option value="5">Week 5 (Day 29 - 35)</option>
           <option value="6">Week 6 (Day 36 - 42)</option>
+          <option value="7">Week 7 (Day 43 - 49)</option>
         </select>
 
-        <div id="day-buttons" class="flex items-center space-x-1 overflow-x-auto max-w-xs sm:max-w-none"></div>
-      </div>
+        <!-- Day Selector -->
+        <select id="day-select" onchange="onDayChange()" class="bg-neutral-900 border border-neutral-700 text-neutral-100 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-rose-500 cursor-pointer">
+        </select>
 
-      <!-- Voice Selector & About Button -->
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="flex items-center bg-neutral-900 border border-neutral-800 rounded-xl px-2.5 py-1.5 space-x-1.5" title="ブラウザ内の中国語音声を選択（切替時にサンプル再生）">
-          <i data-lucide="mic" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
-          <select id="voice-select" onchange="changeVoice(this.value)" class="bg-transparent text-neutral-200 text-xs font-medium focus:outline-none cursor-pointer max-w-[140px] sm:max-w-[170px] truncate">
-            <option value="">AI音声を検出中...</option>
-          </select>
+        <!-- Prev / Next Buttons -->
+        <div class="flex items-center space-x-1">
+          <button onclick="prevDay()" id="prev-day-btn" title="前のDayへ" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-500 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button onclick="nextDay()" id="next-day-btn" title="次のDayへ" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-500 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
         </div>
 
-        <button onclick="showAboutPage()" id="btn-about" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border border-neutral-800 bg-neutral-900 text-neutral-300 hover:text-white hover:border-neutral-700 flex items-center space-x-1.5">
-          <i data-lucide="user" class="w-3.5 h-3.5 text-rose-500"></i>
-          <span>About</span>
+        <!-- Pinyin Toggle -->
+        <button onclick="togglePinyin()" id="pinyin-toggle-btn" class="px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-medium text-rose-400 hover:border-rose-500 transition cursor-pointer">
+          Pinyin: ON
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Dynamic Main Content -->
-  <div id="app-root" class="flex-1"></div>
+  <!-- Dynamic Lesson Content -->
+  <div id="lesson-container" class="flex-1"></div>
 
   <!-- Footer -->
-  <footer class="bg-neutral-950 text-neutral-400 py-8 text-center text-xs border-t border-neutral-800">
-    <div class="max-w-5xl mx-auto px-4 space-y-3">
-      <p>© kodyork 2026</p>
-      <div class="flex justify-center space-x-4 text-neutral-500">
-        <button onclick="switchDay(currentActiveDay)" class="hover:text-rose-400 transition">Lessons</button>
-        <span>•</span>
-        <button onclick="showAboutPage()" class="hover:text-rose-400 transition">About Admin</button>
+  <footer class="bg-neutral-950 text-neutral-400 border-t border-neutral-800 py-8 px-4 mt-16">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>実践中国語マスター講座 • Week 1 – Week 7 (Day 1 – Day 49)</p>
+      <div class="flex items-center space-x-3">
+        <button onclick="prevDay()" class="hover:text-white transition cursor-pointer">← 前のレッスン</button>
+        <span>|</span>
+        <button onclick="nextDay()" class="hover:text-white transition cursor-pointer">次のレッスン →</button>
       </div>
     </div>
   </footer>
 
-  <!-- Load Lesson Data Scripts (Day 01 - Day 42) -->
-  <script src="./data/lessons/day01.js"></script>
-  <script src="./data/lessons/day02.js"></script>
-  <script src="./data/lessons/day03.js"></script>
-  <script src="./data/lessons/day04.js"></script>
-  <script src="./data/lessons/day05.js"></script>
-  <script src="./data/lessons/day06.js"></script>
-  <script src="./data/lessons/day07.js"></script>
-  <script src="./data/lessons/day08.js"></script>
-  <script src="./data/lessons/day09.js"></script>
+  <!-- Lesson Data Scripts (Day 1 - Day 49) -->
+  <script src="./data/lessons/day1.js"></script>
+  <script src="./data/lessons/day2.js"></script>
+  <script src="./data/lessons/day3.js"></script>
+  <script src="./data/lessons/day4.js"></script>
+  <script src="./data/lessons/day5.js"></script>
+  <script src="./data/lessons/day6.js"></script>
+  <script src="./data/lessons/day7.js"></script>
+  <script src="./data/lessons/day8.js"></script>
+  <script src="./data/lessons/day9.js"></script>
   <script src="./data/lessons/day10.js"></script>
   <script src="./data/lessons/day11.js"></script>
   <script src="./data/lessons/day12.js"></script>
@@ -124,205 +134,42 @@
   <script src="./data/lessons/day40.js"></script>
   <script src="./data/lessons/day41.js"></script>
   <script src="./data/lessons/day42.js"></script>
+  <script src="./data/lessons/day43.js"></script>
+  <script src="./data/lessons/day44.js"></script>
+  <script src="./data/lessons/day45.js"></script>
+  <script src="./data/lessons/day46.js"></script>
+  <script src="./data/lessons/day47.js"></script>
+  <script src="./data/lessons/day48.js"></script>
+  <script src="./data/lessons/day49.js"></script>
 
-  <!-- Controller Logic -->
+  <!-- Main Application Logic -->
   <script>
-    let currentSpeed = 0.75;
-    let currentActiveDay = 1;
-    let currentActiveWeek = 1;
+    const TOTAL_DAYS = 49;
+    let currentDay = 43;
+    let speechRate = 0.75;
+    let showPinyin = true;
 
-    // ==========================================
-    // AI Natural Voice Selection & Management
-    // ==========================================
-    let availableZhVoices = [];
-    let selectedVoiceURI = '';
+    const dayTitles = {
+      43: 'Day 43: カフェ・レストラン・グルメ編',
+      44: 'Day 44: ショッピング・試着・返品交換編',
+      45: 'Day 45: 移動・タクシー・道案内・予定変更編',
+      46: 'Day 46: 職場雑談・角を立てない断り編',
+      47: 'Day 47: 体調不良・薬局・お見舞い気遣い編',
+      48: 'Day 48: 友人との近況報告・推し活・感情トーク編',
+      49: 'Day 49: Week 7 総復習スペシャル'
+    };
 
-    // 自然なAI音声・高品質音声の優先度スコア計算
-    function getVoicePriorityScore(voice) {
-      const name = voice.name;
-      const lang = voice.lang.toLowerCase();
-      let score = 0;
-
-      // 標準中国語（zh-CN / cmn）を最優先、台湾・香港音声は次点
-      if (lang === 'zh-cn' || lang === 'cmn-hans-cn' || lang.includes('zh-cn')) {
-        score += 50;
-      } else if (lang.includes('zh-tw')) {
-        score += 20;
-      } else if (lang.includes('zh-hk')) {
-        score += 10;
-      }
-
-      // 高品質AI・ニューラル音声キーワードの加点
-      if (name.includes('Xiaoxiao')) score += 100;   // Edge 超自然AI女性音声
-      if (name.includes('Yunxi')) score += 95;       // Edge 超自然AI男性音声
-      if (name.includes('Yunyang')) score += 90;     // Edge ニュースキャスター風AI音声
-      if (name.includes('Xiaoyi')) score += 88;      // Edge 柔らかいAI音声
-      if (name.includes('Natural')) score += 80;     // Neural TTS全般
-      if (name.includes('Google')) score += 70;      // Chrome 標準高品質音声
-      if (name.includes('Tingting')) score += 65;    // Apple (iOS/macOS) 高品質音声
-      if (name.includes('Online')) score += 40;      // クラウドベース音声
-
-      return score;
-    }
-
-    // プルダウン表示用の分かりやすいラベル整形
-    function formatVoiceLabel(voice) {
-      let cleanName = voice.name
-        .replace('Microsoft ', '')
-        .replace(' Online (Natural)', ' (AI自然)')
-        .replace(' - Chinese (Mainland)', '')
-        .replace(' - Chinese (Simplified, PRC)', '')
-        .replace('Google ', 'Google ');
-      return cleanName;
-    }
-
-    function initChineseVoices() {
-      if (!('speechSynthesis' in window)) return;
-
-      const allVoices = window.speechSynthesis.getVoices();
-      const zhVoices = allVoices.filter(v =>
-        v.lang.toLowerCase().startsWith('zh') || v.lang.toLowerCase().includes('cmn')
-      );
-
-      if (zhVoices.length === 0) return;
-
-      // 優先度スコア順にソート
-      availableZhVoices = zhVoices.sort((a, b) => getVoicePriorityScore(b) - getVoicePriorityScore(a));
-
-      const voiceSelect = document.getElementById('voice-select');
-      if (!voiceSelect) return;
-
-      // 前回選択した音声がまだ存在すれば維持、なければ最高スコアのAI音声を自動選択
-      const stillExists = availableZhVoices.some(v => v.voiceURI === selectedVoiceURI);
-      if (!stillExists) {
-        selectedVoiceURI = availableZhVoices[0].voiceURI;
-      }
-
-      voiceSelect.innerHTML = '';
-      availableZhVoices.forEach(voice => {
-        const option = document.createElement('option');
-        option.value = voice.voiceURI;
-        option.textContent = formatVoiceLabel(voice);
-        option.className = "bg-neutral-900 text-white";
-        if (voice.voiceURI === selectedVoiceURI) {
-          option.selected = true;
-        }
-        voiceSelect.appendChild(option);
-      });
-    }
-
-    function changeVoice(voiceURI) {
-      selectedVoiceURI = voiceURI;
-      // 声質を切り替えた直後にサンプルボイスを再生して確認できるようにする
-      speak('你好，我们开始学习吧！');
-    }
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = initChineseVoices;
-      initChineseVoices();
-    }
-
-    function speak(text) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        if (availableZhVoices.length === 0) {
-          initChineseVoices();
-        }
-
-        setTimeout(() => {
-          const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = 'zh-CN';
-
-          const targetVoice = availableZhVoices.find(v => v.voiceURI === selectedVoiceURI) || availableZhVoices[0];
-          if (targetVoice) {
-            utterance.voice = targetVoice;
-            utterance.lang = targetVoice.lang;
-          }
-
-          utterance.rate = parseFloat(currentSpeed);
-          utterance.pitch = 1.0;
-          window.speechSynthesis.speak(utterance);
-        }, 50);
-      } else {
-        alert("お使いのブラウザは音声再生に対応していません。");
-      }
-    }
-
-    // ==========================================
-    // Navigation & Lesson Controller
-    // ==========================================
-    function changeWeek(weekNum) {
-      currentActiveWeek = parseInt(weekNum);
-      const startDay = (currentActiveWeek - 1) * 7 + 1;
-      renderDayButtons(startDay);
-      switchDay(startDay);
-    }
-
-    function renderDayButtons(startDay) {
-      const container = document.getElementById('day-buttons');
-      container.innerHTML = '';
-
-      for (let i = startDay; i < startDay + 7; i++) {
-        const dayStr = i < 10 ? `0${i}` : `${i}`;
-        const btn = document.createElement('button');
-        btn.id = `btn-day${i}`;
-        btn.onclick = () => switchDay(i);
-        btn.innerText = `D${dayStr}`;
-        btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0 text-neutral-400 hover:text-white";
-        container.appendChild(btn);
-      }
-    }
-
-    function setSpeed(speed) {
-      currentSpeed = speed;
-      const btn075 = document.getElementById('speed-075');
-      const btn100 = document.getElementById('speed-100');
-
-      if (btn075 && btn100) {
-        btn075.className = speed === 0.75
-          ? "px-3.5 py-1.5 text-xs rounded-lg border border-neutral-900 bg-neutral-900 text-white font-medium transition cursor-pointer"
-          : "px-3.5 py-1.5 text-xs rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-900 font-medium transition cursor-pointer";
-        btn100.className = speed === 1.0
-          ? "px-3.5 py-1.5 text-xs rounded-lg border border-neutral-900 bg-neutral-900 text-white font-medium transition cursor-pointer"
-          : "px-3.5 py-1.5 text-xs rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-900 font-medium transition cursor-pointer";
-      }
-    }
-
-    function switchDay(dayNum) {
-      currentActiveDay = dayNum;
-
-      currentActiveWeek = Math.ceil(dayNum / 7);
-      const weekSelect = document.getElementById('week-select');
-      if (weekSelect && parseInt(weekSelect.value) !== currentActiveWeek) {
-        weekSelect.value = currentActiveWeek;
-        renderDayButtons((currentActiveWeek - 1) * 7 + 1);
-      }
-
-      const btnAbout = document.getElementById('btn-about');
-      if (btnAbout) {
-        btnAbout.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border border-neutral-800 bg-neutral-900 text-neutral-300 hover:text-white hover:border-neutral-700 flex items-center space-x-1.5";
-      }
-
-      const startDay = (currentActiveWeek - 1) * 7 + 1;
-      for (let i = startDay; i < startDay + 7; i++) {
-        const btn = document.getElementById(`btn-day${i}`);
-        if (btn) {
-          btn.className = i === dayNum
-            ? "px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0 bg-rose-600 text-white shadow-sm"
-            : "px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0 text-neutral-400 hover:text-white";
-        }
-      }
-
-      const lessonDataMap = {
-        1: typeof day01Data !== 'undefined' ? day01Data : null,
-        2: typeof day02Data !== 'undefined' ? day02Data : null,
-        3: typeof day03Data !== 'undefined' ? day03Data : null,
-        4: typeof day04Data !== 'undefined' ? day04Data : null,
-        5: typeof day05Data !== 'undefined' ? day05Data : null,
-        6: typeof day06Data !== 'undefined' ? day06Data : null,
-        7: typeof day07Data !== 'undefined' ? day07Data : null,
-        8: typeof day08Data !== 'undefined' ? day08Data : null,
-        9: typeof day09Data !== 'undefined' ? day09Data : null,
+    function getLessonDataMap() {
+      return {
+        1: typeof day1Data !== 'undefined' ? day1Data : null,
+        2: typeof day2Data !== 'undefined' ? day2Data : null,
+        3: typeof day3Data !== 'undefined' ? day3Data : null,
+        4: typeof day4Data !== 'undefined' ? day4Data : null,
+        5: typeof day5Data !== 'undefined' ? day5Data : null,
+        6: typeof day6Data !== 'undefined' ? day6Data : null,
+        7: typeof day7Data !== 'undefined' ? day7Data : null,
+        8: typeof day8Data !== 'undefined' ? day8Data : null,
+        9: typeof day9Data !== 'undefined' ? day9Data : null,
         10: typeof day10Data !== 'undefined' ? day10Data : null,
         11: typeof day11Data !== 'undefined' ? day11Data : null,
         12: typeof day12Data !== 'undefined' ? day12Data : null,
@@ -355,270 +202,212 @@
         39: typeof day39Data !== 'undefined' ? day39Data : null,
         40: typeof day40Data !== 'undefined' ? day40Data : null,
         41: typeof day41Data !== 'undefined' ? day41Data : null,
-        42: typeof day42Data !== 'undefined' ? day42Data : null
+        42: typeof day42Data !== 'undefined' ? day42Data : null,
+        43: typeof day43Data !== 'undefined' ? day43Data : null,
+        44: typeof day44Data !== 'undefined' ? day44Data : null,
+        45: typeof day45Data !== 'undefined' ? day45Data : null,
+        46: typeof day46Data !== 'undefined' ? day46Data : null,
+        47: typeof day47Data !== 'undefined' ? day47Data : null,
+        48: typeof day48Data !== 'undefined' ? day48Data : null,
+        49: typeof day49Data !== 'undefined' ? day49Data : null
       };
+    }
 
-      const data = lessonDataMap[dayNum];
-      const root = document.getElementById('app-root');
+    function populateDayOptions(weekNum, selectedDay) {
+      const daySelect = document.getElementById('day-select');
+      daySelect.innerHTML = '';
+      const startDay = (weekNum - 1) * 7 + 1;
+      const endDay = Math.min(weekNum * 7, TOTAL_DAYS);
 
-      if (data && data.render) {
-        root.innerHTML = data.render();
-        lucide.createIcons();
-        setSpeed(currentSpeed);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      for (let d = startDay; d <= endDay; d++) {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = dayTitles[d] || `Day ${d}`;
+        if (d === selectedDay) opt.selected = true;
+        daySelect.appendChild(opt);
+      }
+    }
+
+    function renderLesson(day) {
+      currentDay = Math.max(1, Math.min(TOTAL_DAYS, Number(day)));
+      const weekNum = Math.ceil(currentDay / 7);
+
+      document.getElementById('week-select').value = String(weekNum);
+      populateDayOptions(weekNum, currentDay);
+
+      document.getElementById('prev-day-btn').disabled = currentDay <= 1;
+      document.getElementById('next-day-btn').disabled = currentDay >= TOTAL_DAYS;
+
+      const container = document.getElementById('lesson-container');
+      const lessonMap = getLessonDataMap();
+      const lesson = lessonMap[currentDay];
+
+      if (lesson && typeof lesson.render === 'function') {
+        container.innerHTML = lesson.render();
       } else {
-        const dayStr = dayNum < 10 ? `0${dayNum}` : `${dayNum}`;
-        root.innerHTML = `
-          <div class="max-w-4xl mx-auto px-4 py-20 text-center">
-            <p class="text-lg font-bold text-neutral-500">Day ${dayStr} のファイル（day${dayStr}.js）がまだ追加されていないか読み込めません。</p>
-            <p class="text-xs text-neutral-400 mt-2">data/lessons/ ディレクトリ内に該当ファイルが存在するかご確認ください。</p>
+        container.innerHTML = `
+          <div class="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-rose-50 text-rose-600">
+              <i data-lucide="file-warning" class="w-6 h-6"></i>
+            </div>
+            <h2 class="text-xl font-bold text-neutral-900">Day ${currentDay} のデータが見つかりません</h2>
+            <p class="text-sm text-neutral-600">
+              <code class="bg-neutral-100 px-2 py-0.5 rounded">./data/lessons/day${currentDay}.js</code> が正しく配置されているか確認してください。
+            </p>
           </div>
         `;
       }
-    }
 
-    function showAboutPage() {
-      const btnAbout = document.getElementById('btn-about');
-      if (btnAbout) {
-        btnAbout.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border border-rose-500 bg-rose-600 text-white shadow-sm flex items-center space-x-1.5";
+      updateSpeedButtons();
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
       }
 
-      const startDay = (currentActiveWeek - 1) * 7 + 1;
-      for (let i = startDay; i < startDay + 7; i++) {
-        const btn = document.getElementById(`btn-day${i}`);
-        if (btn) {
-          btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0 text-neutral-400 hover:text-white";
-        }
-      }
+      try {
+        localStorage.setItem('mandarin_last_day', String(currentDay));
+      } catch (e) {}
 
-      const root = document.getElementById('app-root');
-      root.innerHTML = `
-        <section class="bg-neutral-950 text-white py-12 px-4 border-b border-neutral-800 relative overflow-hidden">
-          <div class="absolute -top-24 -right-24 w-96 h-96 bg-rose-950/30 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="max-w-4xl mx-auto relative z-10">
-            <div class="inline-flex items-center space-x-2 text-rose-400 text-xs font-semibold tracking-wider uppercase mb-3 bg-rose-950/50 px-3 py-1 rounded-full border border-rose-900/50">
-              <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-              <span>Administrator Profile</span>
-            </div>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-100">
-              ウェブサイト管理人について
-            </h2>
-          </div>
-        </section>
-
-        <main class="max-w-4xl mx-auto px-4 py-12 space-y-10">
-          <!-- Profile Card -->
-          <div class="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center md:items-start gap-8">
-            <div class="shrink-0 text-center">
-              <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-neutral-100 border-4 border-rose-100 overflow-hidden shadow-inner flex items-center justify-center mx-auto relative">
-                <img src="Grad ID Photo" alt="kodyork" class="w-full h-full object-cover">
-              </div>
-              <span class="inline-block mt-3 px-3 py-1 bg-rose-50 text-rose-700 text-xs font-bold rounded-full border border-rose-200">
-                kodyork
-              </span>
-            </div>
-
-            <div class="space-y-4 flex-1 text-center md:text-left">
-              <div>
-                <h3 class="text-2xl font-bold text-neutral-900">kodyork</h3>
-                <p class="text-xs text-rose-600 font-semibold tracking-wide uppercase mt-0.5">Creator & Language Enthusiast</p>
-              </div>
-
-              <p class="text-sm text-neutral-700 leading-relaxed">
-                こんにちは！kodyorkと申します。23年9月から25年7月まで、北京で学位留学をしていました。<br>
-                その時の経験をぼちぼちと還元するために、このプラットフォームを運営しています〜 実践で使いやすい中国語フレーズを楽しく学べるような場所になればと思っています！
-              </p>
-
-              <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3 text-xs">
-                <div class="flex items-center space-x-1.5 text-neutral-600 bg-neutral-100 px-3 py-1.5 rounded-lg">
-                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-600"></i>
-                  <span>Tokyo / Beijing</span>
-                </div>
-                <div class="flex items-center space-x-1.5 text-neutral-600 bg-neutral-100 px-3 py-1.5 rounded-lg">
-                  <i data-lucide="languages" class="w-3.5 h-3.5 text-rose-600"></i>
-                  <span>Japanese / Chinese</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Recommended Materials Card -->
-          <div class="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-            <div class="flex items-center space-x-2 border-b border-neutral-200 pb-3">
-              <i data-lucide="book-open" class="w-5 h-5 text-rose-600"></i>
-              <h4 class="text-lg font-bold text-neutral-900">おすすめ中国語教材・リソース</h4>
-            </div>
-
-            <p class="text-xs text-neutral-600 leading-relaxed">
-              学習を進める上で非常に役立つ、おすすめの単語帳、文法書、読解サイト、ポッドキャストを厳選してご紹介します。
-            </p>
-
-            <!-- ① 単語 -->
-            <div class="space-y-3 pt-2">
-              <h5 class="text-sm font-bold text-neutral-900 flex items-center space-x-1.5">
-                <i data-lucide="bookmark" class="w-4 h-4 text-rose-600"></i>
-                <span>① 単語</span>
-              </h5>
-              <div class="grid gap-3 pl-4 text-xs">
-                <div>
-                  <span class="font-bold text-neutral-800">【導入期】</span>
-                  <ul class="list-disc list-inside space-y-1.5 mt-1 text-neutral-600">
-                    <li><a href="https://link.amazon/B0a1N1mZd" target="_blank" class="text-rose-600 hover:underline font-medium">新ゼロからスタート中国語単語BASIC1000</a></li>
-                    <li><a href="https://link.amazon/B09djPVGe" target="_blank" class="text-rose-600 hover:underline font-medium">合格奪取! 新HSK1~4級 単語トレーニングブック</a></li>
-                  </ul>
-                </div>
-                <div>
-                  <span class="font-bold text-neutral-800">【洋書】（国外でかなり有名）</span>
-                  <ul class="list-disc list-inside space-y-1.5 mt-1 text-neutral-600">
-                    <li><a href="https://link.amazon/B05igNkSA" target="_blank" class="text-rose-600 hover:underline font-medium">2000 Most Common Chinese Words in Context: Get Fluent & Increase Your Chinese Vocabulary with 2000 Chinese Phrases</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- ② 文法 -->
-            <div class="space-y-3 pt-3 border-t border-neutral-100">
-              <h5 class="text-sm font-bold text-neutral-900 flex items-center space-x-1.5">
-                <i data-lucide="file-text" class="w-4 h-4 text-rose-600"></i>
-                <span>② 文法</span>
-              </h5>
-              <div class="grid gap-3 pl-4 text-xs">
-                <div>
-                  <span class="font-bold text-neutral-800">【導入期】</span>
-                  <ul class="list-disc list-inside space-y-1.5 mt-1 text-neutral-600">
-                    <li><a href="https://link.amazon/B0630wHqd" target="_blank" class="text-rose-600 hover:underline font-medium">中国語をひとつひとつわかりやすく。</a></li>
-                    <li><a href="https://link.amazon/B0fYNUqsS" target="_blank" class="text-rose-600 hover:underline font-medium">新ゼロからスタート中国語 文法編</a></li>
-                    <li><a href="https://link.amazon/B0bsamxtU" target="_blank" class="text-rose-600 hover:underline font-medium">英語と一緒に学ぶ中国語</a></li>
-                  </ul>
-                </div>
-                <div>
-                  <span class="font-bold text-neutral-800">【一冊でずっと使える】</span>
-                  <ul class="list-disc list-inside space-y-1.5 mt-1 text-neutral-600">
-                    <li><a href="https://link.amazon/B06HrIpLv" target="_blank" class="text-rose-600 hover:underline font-medium">完全マスター中国語の文法</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- ③ 読解 -->
-            <div class="space-y-3 pt-3 border-t border-neutral-100">
-              <h5 class="text-sm font-bold text-neutral-900 flex items-center space-x-1.5">
-                <i data-lucide="book" class="w-4 h-4 text-rose-600"></i>
-                <span>③ 読解</span>
-              </h5>
-              <div class="grid gap-3 pl-4 text-xs">
-                <div>
-                  <span class="font-bold text-neutral-800">【初級から上級まで】</span>
-                  <ul class="list-disc list-inside space-y-1.5 mt-1 text-neutral-600">
-                    <li><a href="https://www.thechairmansbao.com" target="_blank" class="text-rose-600 hover:underline font-medium">The Chairman’s Bao</a>（無料の割に相当ハイクオリティで、まずはこれで十分おすすめです）</li>
-                  </ul>
-                </div>
-                <div>
-                  <span class="font-bold text-neutral-800">【ビジネス】</span>
-                  <ul class="list-disc list-inside space-y-1.5 mt-1 text-neutral-600">
-                    <li><a href="https://link.amazon/B03bnPOCI" target="_blank" class="text-rose-600 hover:underline font-medium">すぐに使える 実践ビジネス中国語</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- ④ Podcast -->
-            <div class="space-y-3 pt-3 border-t border-neutral-100">
-              <h5 class="text-sm font-bold text-neutral-900 flex items-center space-x-1.5">
-                <i data-lucide="headphones" class="w-4 h-4 text-rose-600"></i>
-                <span>④ Podcast</span>
-              </h5>
-              <div class="grid gap-3 pl-4 text-xs">
-                <div class="space-y-1">
-                  <span class="font-bold text-neutral-800">【初級】</span>
-                  <p class="text-neutral-600 leading-relaxed">
-                    <a href="https://chillchat.buzzsprout.com" target="_blank" class="text-rose-600 hover:underline font-bold">Chillchat (Learn Chinese and Chill)</a><br>
-                    英語で中国語の説明をしており、ゼロから学べます！非ネイティブとネイティブの2人組で楽しく聴けます。
-                  </p>
-                </div>
-                <div class="space-y-1">
-                  <span class="font-bold text-neutral-800">【中級】</span>
-                  <p class="text-neutral-600 leading-relaxed">
-                    <a href="https://podcasts.apple.com" target="_blank" class="text-rose-600 hover:underline font-bold">聊聊东西 - Talk to Me in Chinese</a>（Apple Podcasts）<br>
-                    オール中国語ですが、HSK4級くらいから挑戦可能。ネイティブ話者2人による自然なトークです。
-                  </p>
-                </div>
-                <div class="space-y-1">
-                  <span class="font-bold text-neutral-800">【上級】</span>
-                  <p class="text-neutral-600 leading-relaxed">
-                    <a href="https://podcasts.apple.com" target="_blank" class="text-rose-600 hover:underline font-bold">Dashu Mandarin Podcast</a>（Apple Podcasts）<br>
-                    学習者向けの中では最高峰！ネイティブ話者3人＋時々ゲストによる質の高いコンテンツです。
-                  </p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Links / Contact -->
-          <div class="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-            <div class="flex items-center space-x-2 border-b border-neutral-200 pb-3">
-              <i data-lucide="link" class="w-5 h-5 text-rose-600"></i>
-              <h4 class="text-lg font-bold text-neutral-900">リンク・お問い合わせ</h4>
-            </div>
-
-            <p class="text-xs text-neutral-600">
-              ご質問やフィードバックなどがございましたら、以下のリンクよりお気軽にご連絡ください。
-            </p>
-
-            <div class="flex flex-wrap gap-3 pt-2">
-              <a href="https://github.com/kodyork" target="_blank" class="inline-flex items-center space-x-2 bg-neutral-900 text-white px-4 py-2 rounded-xl text-xs font-medium hover:bg-neutral-800 transition">
-                <i data-lucide="github" class="w-4 h-4"></i>
-                <span>GitHub Profile</span>
-              </a>
-            </div>
-          </div>
-        </main>
-      `;
-
-      lucide.createIcons();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function checkQuiz(qNum, optIdx, correctIdx, correctMsg, wrongMsg, speakText) {
-      const fb = document.getElementById(`q${qNum}-feedback`);
-      fb.classList.remove('hidden', 'bg-neutral-900', 'text-white', 'bg-neutral-100', 'text-neutral-800');
+    function onWeekChange() {
+      const weekNum = Number(document.getElementById('week-select').value);
+      const firstDayOfWeek = (weekNum - 1) * 7 + 1;
+      renderLesson(firstDayOfWeek);
+    }
 
-      if (optIdx === correctIdx) {
-        fb.classList.add('bg-neutral-900', 'text-white');
-        fb.innerHTML = `✓ ${correctMsg}`;
+    function onDayChange() {
+      const day = Number(document.getElementById('day-select').value);
+      renderLesson(day);
+    }
+
+    function prevDay() {
+      if (currentDay > 1) {
+        renderLesson(currentDay - 1);
+      }
+    }
+
+    function nextDay() {
+      if (currentDay < TOTAL_DAYS) {
+        renderLesson(currentDay + 1);
+      }
+    }
+
+    // Audio Speed Control
+    function setSpeed(rate) {
+      speechRate = rate;
+      updateSpeedButtons();
+    }
+
+    function updateSpeedButtons() {
+      const btn075 = document.getElementById('speed-075');
+      const btn100 = document.getElementById('speed-100');
+      if (!btn075 || !btn100) return;
+
+      const activeClass = 'px-3.5 py-1.5 text-xs rounded-lg border border-neutral-900 bg-neutral-900 text-white font-medium transition cursor-pointer';
+      const inactiveClass = 'px-3.5 py-1.5 text-xs rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-900 font-medium transition cursor-pointer';
+
+      btn075.className = speechRate === 0.75 ? activeClass : inactiveClass;
+      btn100.className = speechRate === 1.0 ? activeClass : inactiveClass;
+    }
+
+    // Text-to-Speech (Mandarin)
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-CN';
+      utterance.rate = speechRate;
+
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = voices.find(v => v.lang === 'zh-CN' || v.lang.startsWith('zh'));
+      if (zhVoice) {
+        utterance.voice = zhVoice;
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Pinyin Display Toggle
+    function togglePinyin() {
+      showPinyin = !showPinyin;
+      const btn = document.getElementById('pinyin-toggle-btn');
+      if (showPinyin) {
+        document.body.classList.remove('hide-pinyin');
+        btn.textContent = 'Pinyin: ON';
+        btn.classList.add('text-rose-400');
+        btn.classList.remove('text-neutral-400');
+      } else {
+        document.body.classList.add('hide-pinyin');
+        btn.textContent = 'Pinyin: OFF';
+        btn.classList.remove('text-rose-400');
+        btn.classList.add('text-neutral-400');
+      }
+    }
+
+    // Quiz Handlers
+    function checkQuiz(qNum, selectedIdx, correctIdx, correctMsg, wrongMsg, speakText) {
+      const feedback = document.getElementById(`q${qNum}-feedback`);
+      if (!feedback) return;
+
+      feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+      if (selectedIdx === correctIdx) {
+        feedback.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-900');
+        feedback.textContent = correctMsg;
         if (speakText) speak(speakText);
       } else {
-        fb.classList.add('bg-neutral-100', 'text-neutral-800');
-        fb.innerHTML = `✕ ${wrongMsg}`;
+        feedback.classList.add('bg-rose-50', 'border', 'border-rose-200', 'text-rose-900');
+        feedback.textContent = wrongMsg;
       }
     }
 
     function revealAnswer(qNum, answerText, speakText) {
       const slot = document.getElementById(`q${qNum}-slot`);
-      slot.innerHTML = `<span class="text-rose-600 font-bold border-b-2 border-rose-600 px-1.5 py-0.5 animate-pulse">${answerText}</span>`;
+      if (!slot) return;
+      slot.textContent = answerText;
+      slot.classList.remove('border-dashed', 'text-rose-600');
+      slot.classList.add('border-solid', 'text-emerald-700', 'bg-emerald-50', 'rounded');
       if (speakText) speak(speakText);
     }
 
-    function checkInput(qNum, correctAnswers, speakText) {
-      const val = document.getElementById(`q${qNum}-input`).value.trim();
-      const fb = document.getElementById(`q${qNum}-feedback`);
-      fb.classList.remove('hidden', 'bg-neutral-900', 'text-white', 'bg-neutral-100', 'text-neutral-800');
+    function checkInput(qNum, validAnswers, speakText) {
+      const input = document.getElementById(`q${qNum}-input`);
+      const feedback = document.getElementById(`q${qNum}-feedback`);
+      if (!input || !feedback) return;
 
-      if (correctAnswers.includes(val)) {
-        fb.classList.add('bg-neutral-900', 'text-white');
-        fb.innerHTML = '✓ 正解です！';
+      const userVal = input.value.trim();
+      feedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+      if (validAnswers.includes(userVal)) {
+        feedback.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-900');
+        feedback.textContent = `正解！ 「${validAnswers[0]}」`;
         if (speakText) speak(speakText);
       } else {
-        fb.classList.add('bg-neutral-100', 'text-neutral-800');
-        fb.innerHTML = `✕ 残念！ 正解は 「${correctAnswers[0]}」 です。`;
+        feedback.classList.add('bg-rose-50', 'border', 'border-rose-200', 'text-rose-900');
+        feedback.textContent = `惜しい！正解は「${validAnswers[0]}」です。もう一度試してみよう！`;
       }
     }
 
+    // Initialize on Load
     window.addEventListener('DOMContentLoaded', () => {
-      initChineseVoices();
-      renderDayButtons(1);
-      switchDay(1);
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const paramDay = Number(params.get('day'));
+      let savedDay = null;
+      try {
+        savedDay = Number(localStorage.getItem('mandarin_last_day'));
+      } catch (e) {}
+
+      const initialDay = (paramDay >= 1 && paramDay <= TOTAL_DAYS)
+        ? paramDay
+        : (savedDay >= 1 && savedDay <= TOTAL_DAYS ? savedDay : 43);
+
+      renderLesson(initialDay);
     });
   </script>
 </body>
