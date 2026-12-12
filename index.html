@@ -46,6 +46,7 @@
           <option value="6">Week 6 (Day 36 - 42)</option>
           <option value="7">Week 7 (Day 43 - 49)</option>
           <option value="8">Week 8 (Day 50 - 56)</option>
+          <option value="9">Week 9 (Day 57 - 63)</option>
         </select>
 
         <div id="day-buttons" class="flex items-center space-x-1 overflow-x-auto max-w-xs sm:max-w-none"></div>
@@ -83,7 +84,7 @@
     </div>
   </footer>
 
-  <!-- Load Lesson Data Scripts (Day 01 - Day 56) -->
+  <!-- Load Lesson Data Scripts (Day 01 - Day 63) -->
   <script src="./data/lessons/day01.js"></script>
   <script src="./data/lessons/day02.js"></script>
   <script src="./data/lessons/day03.js"></script>
@@ -140,6 +141,13 @@
   <script src="./data/lessons/day54.js"></script>
   <script src="./data/lessons/day55.js"></script>
   <script src="./data/lessons/day56.js"></script>
+  <script src="./data/lessons/day57.js"></script>
+  <script src="./data/lessons/day58.js"></script>
+  <script src="./data/lessons/day59.js"></script>
+  <script src="./data/lessons/day60.js"></script>
+  <script src="./data/lessons/day61.js"></script>
+  <script src="./data/lessons/day62.js"></script>
+  <script src="./data/lessons/day63.js"></script>
 
   <!-- Controller Logic -->
   <script>
@@ -385,7 +393,14 @@
         53: typeof day53Data !== 'undefined' ? day53Data : null,
         54: typeof day54Data !== 'undefined' ? day54Data : null,
         55: typeof day55Data !== 'undefined' ? day55Data : null,
-        56: typeof day56Data !== 'undefined' ? day56Data : null
+        56: typeof day56Data !== 'undefined' ? day56Data : null,
+        57: typeof day57Data !== 'undefined' ? day57Data : null,
+        58: typeof day58Data !== 'undefined' ? day58Data : null,
+        59: typeof day59Data !== 'undefined' ? day59Data : null,
+        60: typeof day60Data !== 'undefined' ? day60Data : null,
+        61: typeof day61Data !== 'undefined' ? day61Data : null,
+        62: typeof day62Data !== 'undefined' ? day62Data : null,
+        63: typeof day63Data !== 'undefined' ? day63Data : null
       };
 
       const data = lessonDataMap[dayNum];
