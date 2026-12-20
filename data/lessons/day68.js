@@ -163,4 +163,185 @@ const day68Data = {
               <div>
                 <span class="text-xs font-bold text-neutral-400">同僚（「消费降级」vs「理性消费」という時事の論点を提示！）</span>
                 <span class="font-bold text-lg text-neutral-900 block">Nǐ kàn le zuìxīn gōngbù de xiāofèi shùjù ma? Yǒurén shuō dàjiā dōu zài “xiāofèi jiàngjí”, yě yǒurén juéde zhǐshì xiāofèi biànde gèng lǐxìng le, nǐ zěnme kàn?</span>
-                <p class="text-xl font-semibold text-rose
+                <p class="text-xl font-semibold text-rose-700 my-0.5">你看了最新公布的消费数据吗？有人说大家都在“消费降级”，也有人觉得只是消费变得更理性了，你怎么看？</p>
+                <p class="text-xs text-neutral-500">最新で公表された消費データを見た？みんな「消費のダウングレード（消费降级）」をしていると言う人もいれば、単に消費がより理性的になっただけだと感じる人もいるけど、どう思う？</p>
+              </div>
+            </div>
+
+            <div onclick="speak('这个问题目前业内确实见仁见智。在我看来，与其说是降级，不如说是年轻人不再为品牌溢价买单，转而更看重性价比和情绪价值。')" class="p-5 hover:bg-rose-50/30 transition cursor-pointer flex items-start space-x-4">
+              <div class="mt-1 bg-rose-100 text-rose-700 p-2.5 rounded-full shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></div>
+              <div>
+                <span class="text-xs font-bold text-rose-600">あなた（「见仁见智」＋「与其……不如……」で本質を再定義！）</span>
+                <span class="font-bold text-lg text-neutral-900 block">Zhè ge wèntí mùqián yènèi quèshí jiànrén-jiànzhì. Zài wǒ kànlái, yǔqí shuō shì jiàngjí, bùrú shuō shì niánqīngrén bú zài wèi pǐnpái yìjià mǎidān, zhuǎn'ér gèng kànzhòng xìngjiàbǐ hé qíngxù jiàzhí.</span>
+                <p class="text-xl font-semibold text-rose-700 my-0.5">这个问题目前业内确实见仁见智。在我看来，与其说是降级，不如说是年轻人不再为品牌溢价买单，转而更看重性价比和情绪价值。</p>
+                <p class="text-xs text-neutral-500">この点は現在業界内でも確かに見解が分かれていますね。私から見れば、ダウングレードというよりは、若者がもはやブランドプレミアムにお金を払わなくなり（为……买单）、代わりにコスパと情緒的価値を重視するようになったのだと思います。</p>
+              </div>
+            </div>
+
+            <div onclick="speak('有道理！另外再加上人口老龄化和汇率波动的影响，不少企业都在重新评估接下来的市场布局。')" class="p-5 hover:bg-rose-50/30 transition cursor-pointer flex items-start space-x-4">
+              <div class="mt-1 bg-neutral-100 text-neutral-800 p-2.5 rounded-full shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></div>
+              <div>
+                <span class="text-xs font-bold text-neutral-400">同僚（人口動態・為替要因から企業戦略へ視点を広げる！）</span>
+                <span class="font-bold text-lg text-neutral-900 block">Yǒu dàolǐ! Lìngwài zài jiāshàng rénkǒu lǎolínghuà hé huìlǜ bōdòng de yǐngxiǎng, bùshǎo qǐyè dōu zài chóngxīn pínggū jiēxiàlái de shìchǎng bùjú.</span>
+                <p class="text-xl font-semibold text-rose-700 my-0.5">有道理！另外再加上人口老龄化和汇率波动的影响，不少企业都在重新评估接下来的市场布局。</p>
+                <p class="text-xs text-neutral-500">一理あるね！それに人口の高齢化（人口老龄化）と為替変動の影響も加わって、少なくない企業がこれからの市場展開（市场布局）を再評価しているよ。</p>
+              </div>
+            </div>
+
+            <div onclick="speak('没错，银发经济崛起已是大势所趋。面对宏观环境的不确定性，现在未雨绸缪、调整产品结构，才能在下一轮周期里抢占先机。')" class="p-5 hover:bg-rose-50/30 transition cursor-pointer flex items-start space-x-4">
+              <div class="mt-1 bg-rose-100 text-rose-700 p-2.5 rounded-full shrink-0"><i data-lucide="volume-2" class="w-4 h-4"></i></div>
+              <div>
+                <span class="text-xs font-bold text-rose-600">あなた（「大势所趋」＋「未雨绸缪」＋「抢占先机」で鮮やかに総括！）</span>
+                <span class="font-bold text-lg text-neutral-900 block">Méicuò, yínfà jīngjì juéqǐ yǐ shì dàshì-suǒqū. Miànduì hóngguān huánjìng de bú quèdìngxìng, xiànzài wèiyǔ-chóumóu, tiáozhěng chǎnpǐn jiégòu, cái néng zài xià yì lún zhōuqī lǐ qiǎngzhàn xiānjī.</span>
+                <p class="text-xl font-semibold text-rose-700 my-0.5">没错，银发经济崛起已是大势所趋。面对宏观环境的不确定性，现在未雨绸缪、调整产品结构，才能在下一轮周期里抢占先机。</p>
+                <p class="text-xs text-neutral-500">その通り、シルバー経済の台頭（崛起）はもはや時代の必然です。マクロ環境の不確実性に向き合う中、今から事前に備えて製品構成を調整してこそ、次の景気サイクル（周期）で先手を打つ（抢占先机）ことができます。</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Section 4: Quizzes -->
+        <section class="space-y-6">
+          <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
+            <div class="flex items-center space-x-2">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-rose-600"></i>
+              <h3 class="text-xl font-bold text-neutral-900">4. Day 68 実践クイズ（全5問）</h3>
+            </div>
+            <span class="text-xs text-rose-600 font-semibold bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">5 Questions</span>
+          </div>
+
+          <!-- Q1 -->
+          <div class="bg-white border border-neutral-200/80 rounded-xl p-6 shadow-sm space-y-4">
+            <span class="text-xs font-bold text-neutral-800 bg-neutral-100 px-3 py-1 rounded-full">Q1. トレンド成語：時代の必然的な流れ</span>
+            <p class="font-medium text-neutral-900">「人口構造の変化に伴い、シルバー経済と医療テクノロジーの発展はもはや時代の必然的な流れです（银发经济和医疗科技的发展已是[ ]）」の空欄に入る四字熟語は？</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="checkQuiz(1, 0, 0, '正解！ 大势所趋 (dàshì-suǒqū) は社会や経済の不可逆なトレンドを示す、ニュース頻出の四字熟語です。', '不正解！ 无济于事 (wújì-yúshì) は「何の役にも立たない・事態の助けにならない」という意味です。', '银发经济和医疗科技的发展已是大势所趋')" class="hover-lift border border-neutral-200 rounded-xl p-4 text-left bg-white font-medium text-sm">A. 大势所趋 (dàshì-suǒqū)</button>
+              <button onclick="checkQuiz(1, 1, 0, '正解！ 大势所趋 (dàshì-suǒqū) は社会や経済の不可逆なトレンドを示す、ニュース頻出の四字熟語です。', '不正解！ 无济于事 (wújì-yúshì) は「何の役にも立たない・事態の助けにならない」という意味です。', '银发经济和医疗科技的发展已是大势所趋')" class="hover-lift border border-neutral-200 rounded-xl p-4 text-left bg-white font-medium text-sm">B. 无济于事 (wújì-yúshì)</button>
+            </div>
+            <div id="q1-feedback" class="hidden text-sm p-4 rounded-xl"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="bg-white border border-neutral-200/80 rounded-xl p-6 shadow-sm space-y-4">
+            <span class="text-xs font-bold text-neutral-800 bg-neutral-100 px-3 py-1 rounded-full">Q2. 穴埋め問題：転ばぬ先の杖（発音も超重要！）</span>
+            <p class="font-medium text-neutral-900">「企業は事前に備えて、サプライチェーンの多様化を前倒しで進める必要がある（企业必须未雨绸[ ]，提前推进供应链多元化）」の空欄に入る一文字は？（タップで表示）</p>
+            <div class="bg-neutral-50 p-4 rounded-xl flex items-center space-x-2 text-base border border-neutral-200">
+              <span>企业必须未雨绸</span>
+              <span onclick="revealAnswer(2, 'móu (缪)', '企业必须未雨绸缪，提前推进供应链多元化')" id="q2-slot" class="cursor-pointer border-b-2 border-dashed border-rose-500 px-3 py-0.5 text-rose-600 font-bold hover:bg-rose-50 transition">[ クリックして答えを表示 ]</span>
+              <span>，提前推进供应链多元化</span>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="bg-white border border-neutral-200/80 rounded-xl p-6 shadow-sm space-y-4">
+            <span class="text-xs font-bold text-neutral-800 bg-neutral-100 px-3 py-1 rounded-full">Q3. タイピングテスト：マクロ（巨視的）</span>
+            <p class="font-medium text-neutral-900">「最新で公表されたマクロデータから見ると…（从最新公布的[ ]数据来看）」の空欄2文字（hóngguān）を入力しなさい。</p>
+            <div class="bg-neutral-50 p-4 rounded-xl flex items-center space-x-3 text-base border border-neutral-200">
+              <input type="text" id="q3-input" placeholder="漢字2文字を入力..." class="border border-neutral-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-600 w-44 bg-white">
+              <button onclick="checkInput(3, ['宏观', '宏觀'], '从最新公布的宏观数据来看')" class="bg-neutral-900 hover:bg-rose-600 text-white font-medium px-4 py-2 rounded-lg text-xs transition cursor-pointer">判定</button>
+            </div>
+            <div id="q3-feedback" class="hidden text-sm p-4 rounded-xl"></div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="bg-white border border-neutral-200/80 rounded-xl p-6 shadow-sm space-y-4">
+            <span class="text-xs font-bold text-neutral-800 bg-neutral-100 px-3 py-1 rounded-full">Q4. 選択問題：人によって見解が異なる</span>
+            <p class="font-medium text-neutral-900">「この新規則の実際の効果については専門家の間でも意見が分かれており、現時点では依然として人によって見方が異なります（目前仍然是[ ]）」の空欄に入る成語は？</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="checkQuiz(4, 0, 0, '正解！ 见仁见智 (jiànrén-jiànzhì) は「立場や視点によって意見が異なる」ことを表す中立的・知的な成語です。', '不正解！ 异口同声 (yìkǒu-tóngshēng) は「全員が口をそろえて同じことを言う」という意味の対義語です。', '目前仍然是见仁见智')" class="hover-lift border border-neutral-200 rounded-xl p-4 text-left bg-white font-medium text-sm">A. 见仁见智 (jiànrén-jiànzhì)</button>
+              <button onclick="checkQuiz(4, 1, 0, '正解！ 见仁见智 (jiànrén-jiànzhì) は「立場や視点によって意見が異なる」ことを表す中立的・知的な成語です。', '不正解！ 异口同声 (yìkǒu-tóngshēng) は「全員が口をそろえて同じことを言う」という意味の対義語です。', '目前仍然是见仁见智')" class="hover-lift border border-neutral-200 rounded-xl p-4 text-left bg-white font-medium text-sm">B. 异口同声 (yìkǒu-tóngshēng)</button>
+            </div>
+            <div id="q4-feedback" class="hidden text-sm p-4 rounded-xl"></div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="bg-white border border-neutral-200/80 rounded-xl p-6 shadow-sm space-y-4">
+            <span class="text-xs font-bold text-neutral-800 bg-neutral-100 px-3 py-1 rounded-full">Q5. 総合フレーズ</span>
+            <p class="font-medium text-neutral-900">「今の若い消費者はもはや盲目的にプレミアム価格を追い求めるのではなく、コスパと情緒的価値をより重視しています。」の中国語フレーズは？（タップで表示）</p>
+            <div class="bg-neutral-50 p-4 rounded-xl flex items-center space-x-2 text-base border border-neutral-200">
+              <span onclick="revealAnswer(5, '现在的年轻消费者不再盲目追求溢价，而是更加看重性价比与情绪价值。', '现在的年轻消费者不再盲目追求溢价，而是更加看重性价比与情绪价值。')" id="q5-slot" class="cursor-pointer border-b-2 border-dashed border-rose-500 px-3 py-0.5 text-rose-600 font-bold hover:bg-rose-50 transition">[ クリックして答えを表示 ]</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 🎵 Section 5: C-POP Special -->
+        <section class="space-y-6 pt-6 border-t-2 border-neutral-200">
+          <div class="border-b border-neutral-200 pb-3">
+            <div class="inline-block bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+              Day 68 Special • Modern Social Anthem &amp; Emotional Resonance
+            </div>
+            <h3 class="text-2xl font-bold text-neutral-900">
+              5. 毛不易（Mao Buyi）『消愁』に学ぶ多音字「朝阳 (zhāoyáng)」と「敬（〜に捧げる／乾杯する）」
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-600 mt-1">
+              現代社会の焦燥や希望を代弁して社会現象となった名曲から、ニュース・外交スピーチでも活きる敬意表現と発音の急所を学ぼう！
+            </p>
+          </div>
+
+          <!-- 曲紹介カード -->
+          <div class="bg-white border border-neutral-200/80 rounded-xl p-6 shadow-sm space-y-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center font-bold shrink-0">
+                <i data-lucide="music" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-neutral-900">消愁 (Xiāochóu / Get Rid of Sorrows)</h4>
+                <p class="text-xs text-neutral-500">原唱：毛不易 (Mao Buyi) ／ 词曲：毛不易</p>
+              </div>
+            </div>
+            <p class="text-xs text-neutral-700 leading-relaxed bg-neutral-50 p-3.5 rounded-xl border border-neutral-100">
+              <strong>【楽曲コラム：『消愁』と「情绪价值」を映す時代の声】</strong><br>
+              2017年に音楽番組で披露されるや瞬く間に中華圏で爆発的な共感を呼んだシンガーソングライター毛不易の代表作。忙しい都市生活の中で抱える孤独や矛盾を「八杯の酒」になぞらえて静かに受け止める世界観は、現代中国の若者文化や消費トレンド（<code class="bg-neutral-200 px-1 rounded">情绪价值</code>）を語る上でも欠かせない象徴的な一曲です。（※歌詞全文はGoogle検索で「毛不易 消愁 歌词」と検索してご確認ください）
+            </p>
+          </div>
+
+          <!-- 歌詞フレーズセクション -->
+          <div class="bg-white border border-neutral-200/80 rounded-xl p-6 shadow-sm space-y-6">
+            <div class="flex justify-between items-center border-b border-neutral-200 pb-3">
+              <h4 class="text-md font-bold text-neutral-900 flex items-center space-x-2">
+                <i data-lucide="mic" class="w-4 h-4 text-rose-600"></i>
+                <span>印象的な一節を聴いてみよう</span>
+              </h4>
+            </div>
+
+            <div class="space-y-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl border-2 border-rose-200 bg-rose-50/30 hover-lift transition space-y-1">
+                <div class="flex justify-between items-start">
+                  <span class="font-bold text-lg text-rose-950">一杯敬朝阳，一杯敬月光</span>
+                  <button onclick="speak('一杯敬朝阳，一杯敬月光')" class="text-rose-600 hover:text-rose-700 p-1 cursor-pointer">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <p class="text-rose-600 font-medium">Yì bēi jìng zhāoyáng, yì bēi jìng yuèguāng</p>
+                <p class="text-neutral-700 font-medium">一杯を朝日に捧げ（乾杯し）、一杯を月光に捧げる</p>
+                <p class="text-[11px] text-neutral-400 pt-1">出典：毛不易『消愁』</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 文法解説 -->
+          <div class="bg-white border border-neutral-200/80 rounded-xl p-6 shadow-sm space-y-5">
+            <div class="flex items-center space-x-2 border-b border-neutral-200 pb-3">
+              <i data-lucide="sparkles" class="w-5 h-5 text-rose-600"></i>
+              <h4 class="text-lg font-bold text-neutral-900">歌から学べる！重要表現解説</h4>
+            </div>
+
+            <div class="grid gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200/60 space-y-1.5">
+                <div class="flex items-center space-x-2">
+                  <span class="bg-rose-600 text-white font-bold px-2 py-0.5 rounded text-xs">ポイント 1</span>
+                  <span class="font-bold text-neutral-900">経済ニュースでも頻出の多音字「朝 (zhāo / cháo)」と「致敬（敬意を表す）」</span>
+                </div>
+                <p class="text-neutral-700 leading-relaxed">
+                  「朝」は「朝（あさ）」を意味する <code class="bg-neutral-200 px-1 rounded">朝阳 (zhāoyáng)</code> や <code class="bg-neutral-200 px-1 rounded">朝阳产业</code>（成長産業・サンライズ産業）では <strong><code class="bg-neutral-200 px-1 rounded">zhāo</code>（第1声）</strong>、一方「方向・王朝」を表す <code class="bg-neutral-200 px-1 rounded">朝向 / 朝代</code> では <strong><code class="bg-neutral-200 px-1 rounded">cháo</code>（第2声）</strong>と読み分けます。また、歌詞の <code class="bg-neutral-200 px-1 rounded">敬 (jìng)</code> は「（酒などを捧げて）敬意を表す」という動詞で、公的なニュースやスピーチでも <code class="bg-neutral-200 px-1 rounded">向一线工作者致敬</code>（最前線で働く人々に敬意を表する）のように頻出します。
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    `;
+  }
+};
