@@ -27,11 +27,15 @@
   <!-- Header -->
   <header class="bg-neutral-950 text-white border-b border-neutral-800 sticky top-0 z-50 shadow-md">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row justify-between items-center gap-3">
-      <!-- Brand Logo -->
-      <div class="flex items-center space-x-3 cursor-pointer shrink-0" onclick="switchDay(currentActiveDay)">
-        <span class="bg-rose-600 text-white font-bold text-lg px-2.5 py-0.5 rounded shadow-sm">学</span>
-        <div>
+      <!-- Brand Logo + Language Switcher -->
+      <div class="flex items-center space-x-3 shrink-0">
+        <div class="flex items-center space-x-2.5 cursor-pointer" onclick="switchDay(currentActiveDay)">
+          <span class="bg-rose-600 text-white font-bold text-lg px-2.5 py-0.5 rounded shadow-sm">学</span>
           <h1 class="font-bold text-lg leading-none tracking-wide">学中文！ Chinese Hub</h1>
+        </div>
+        <div class="flex items-center bg-neutral-900 border border-neutral-800 rounded-lg p-0.5 text-[11px] font-bold">
+          <span class="px-2 py-1 rounded-md bg-rose-600 text-white cursor-default">普通話</span>
+          <a href="./cantonese.html" class="px-2 py-1 rounded-md text-neutral-400 hover:text-white transition">廣東話</a>
         </div>
       </div>
 
@@ -679,6 +683,9 @@
       initChineseVoices();
       renderDayButtons(1);
       switchDay(1);
+      if (new URLSearchParams(window.location.search).get('page') === 'about') {
+        showAboutPage();
+      }
     });
   </script>
 </body>
